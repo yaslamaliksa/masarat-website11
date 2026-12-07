@@ -442,7 +442,7 @@ footer li a:hover{color:var(--gold-2);transform:translateX(-5px)}
 }
 
 /* Service journey */
-#services{scroll-margin-top:var(--hdr)}
+#services{scroll-margin-top:var(--hdr);overflow:clip}
 .service-journey{--station-top:calc(var(--hdr) + 20px)}
 .service-stage[hidden]{display:none}
 .service-journey.is-ready{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,88px);align-items:start}
@@ -463,6 +463,7 @@ footer li a:hover{color:var(--gold-2);transform:translateX(-5px)}
 .service-stops a:hover{background:#dcc28a22}
 .service-stops a[aria-current="step"]{background:var(--grad);color:var(--dark)}
 .service-stops a:focus-visible,.service-journey .svc:focus-visible{outline:2px solid var(--gold-2);outline-offset:4px}
+.service-journey .svc .more{opacity:1;transform:none}
 .service-journey .svc{scroll-margin-top:var(--service-anchor, var(--station-top));min-width:0}
 .service-journey.is-ready .svc[data-current]{border-color:#dcc28a90;background:linear-gradient(135deg,#dcc28a14,#ffffff04 72%)}
 @media(max-width:720px){
@@ -978,6 +979,7 @@ const serviceIcon=$('.service-stage-icon'), serviceTitle=$('.service-stage h3'),
 const stations=$$('.service-journey .svc'), stationTitles=stations.map(card=>card.querySelector('h3').textContent);
 const serviceLinks=stations.map((card,index)=>{
   card.id='service-'+(index+1);
+  card.querySelector('.more').addEventListener('click',()=>{$('#fSvc').value=stationTitles[index]});
   const link=document.createElement('a');
   link.href='#'+card.id;
   link.textContent=String(index+1).padStart(2,'0');
