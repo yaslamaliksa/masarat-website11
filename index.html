@@ -440,6 +440,42 @@ footer li a:hover{color:var(--gold-2);transform:translateX(-5px)}
   [data-a]{opacity:1!important;transform:none!important;filter:none!important;clip-path:none!important}
   .loader{display:none}
 }
+
+/* Service journey */
+#services{scroll-margin-top:var(--hdr)}
+.service-journey{--station-top:calc(var(--hdr) + 20px)}
+.service-stage[hidden]{display:none}
+.service-journey.is-ready{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,88px);align-items:start}
+.service-journey.is-ready .svc-grid{grid-template-columns:1fr;gap:18px}
+.service-stage{position:sticky;top:var(--station-top);overflow:hidden;isolation:isolate;border:1px solid var(--dark-line);border-radius:var(--r);background:radial-gradient(ellipse at 65% 15%,#3a3023,transparent 70%),var(--dark-2);padding:clamp(22px,4vw,48px);color:#fff}
+.service-stage::before{content:"";position:absolute;z-index:-1;inset:0;opacity:.07;background:url('assets/emblem.png') center/65% auto no-repeat}
+.service-stage-label{color:var(--gold-2);font-size:.9rem;font-weight:700}
+.service-stage-copy{display:grid;align-content:center;min-height:185px}
+.service-stage-copy h3{font-size:clamp(1.65rem,3.4vw,2.8rem);line-height:1.3;text-wrap:balance}
+.service-stage-icon{display:grid;place-items:center;width:58px;height:58px;border:1px solid #dcc28a55;border-radius:16px;color:var(--gold-2);margin-block-end:18px}
+.service-stage-icon svg{width:30px;height:30px}
+.service-stage-copy.is-entering{animation:service-enter .45s var(--ease) both}
+@keyframes service-enter{from{opacity:.4;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.service-progress{height:2px;background:#dcc28a35;border-radius:3px}
+.service-progress span{display:block;height:100%;background:var(--grad);transform:scaleX(var(--service-progress,0));transform-origin:right;transition:transform .4s var(--ease)}
+.service-stops{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin-top:12px}
+.service-stops a{display:grid;place-items:center;min-height:44px;border-radius:10px;font-size:.9rem;font-weight:700;color:var(--gold-2)}
+.service-stops a:hover{background:#dcc28a22}
+.service-stops a[aria-current="step"]{background:var(--grad);color:var(--dark)}
+.service-stops a:focus-visible,.service-journey .svc:focus-visible{outline:2px solid var(--gold-2);outline-offset:4px}
+.service-journey .svc{scroll-margin-top:var(--service-anchor, var(--station-top));min-width:0}
+.service-journey.is-ready .svc[data-current]{border-color:#dcc28a90;background:linear-gradient(135deg,#dcc28a14,#ffffff04 72%)}
+@media(max-width:720px){
+  .service-journey{--station-top:var(--hdr)}
+  .service-journey.is-ready{grid-template-columns:1fr;gap:18px}
+  .service-stage{z-index:2;padding:12px 16px;background:var(--dark-2);box-shadow:0 10px 30px #0005}
+  .service-stage-copy{min-height:0;margin-block:2px 9px}
+  .service-stage-copy h3{font-size:1.12rem}
+  .service-stage-icon{display:none}
+  .service-stops{margin-top:4px}
+}
+@media(max-height:540px){.service-stage{position:relative;top:auto}.service-stage-copy{min-height:0;margin-block:4px 14px}}
+@media(prefers-reduced-motion:reduce){.service-stage-copy.is-entering{animation:none}.service-progress span{transition:none}}
 </style>
 </head>
 <body>
@@ -630,19 +666,30 @@ footer li a:hover{color:var(--gold-2);transform:translateX(-5px)}
       <div><span class="kicker">خدماتنا</span><h2>حلول متكاملة تغطي كل مراحل نمو منشأتك</h2><div class="bar"></div></div>
       <a href="#contact" class="btn btn-line">اطلب خدمة <svg class="i" viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></a>
     </div>
-    <div class="svc-grid">
-      <div class="svc" data-a="up"><div class="svc-top"><div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h6"/><circle cx="18" cy="16" r="3"/></svg></div><span class="n">01</span></div>
-        <h3>بناء وتنظيم مسارات العمل</h3><p>نصمّم الهيكل التنظيمي ونوضّح الأدوار والصلاحيات ونوثّق الإجراءات لتعمل المنشأة بلا ازدواجية.</p><a class="more" href="#contact">اطلب الخدمة ←</a></div>
-      <div class="svc" data-a="up"><div class="svc-top"><div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M3 20h18M6 16l4-5 3 3 5-7"/><path d="M15 7h3v3"/></svg></div><span class="n">02</span></div>
-        <h3>التخطيط الاستراتيجي والتشغيلي</h3><p>نحلل الوضع الحالي ونحدد الأهداف ومؤشرات الأداء، ونبني خطة تشغيلية سنوية بمسؤوليات وجداول زمنية.</p><a class="more" href="#contact">اطلب الخدمة ←</a></div>
-      <div class="svc" data-a="up"><div class="svc-top"><div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg></div><span class="n">03</span></div>
-        <h3>التنفيذ والمتابعة التشغيلية</h3><p>نرافق فريقك في التطبيق، ونصدر تقارير أداء دورية، ونعالج العوائق أولاً بأول حتى يثبت الأثر.</p><a class="more" href="#contact">اطلب الخدمة ←</a></div>
-      <div class="svc" data-a="up"><div class="svc-top"><div class="ic"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div><span class="n">04</span></div>
-        <h3>التحول الرقمي وبناء الأنظمة</h3><p>نختار ونبني الأنظمة المناسبة، ونؤتمت الإجراءات، ونصمم لوحات بيانات تمنحك رؤية لحظية.</p><a class="more" href="#contact">اطلب الخدمة ←</a></div>
-      <div class="svc" data-a="up"><div class="svc-top"><div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"/></svg></div><span class="n">05</span></div>
-        <h3>الهوية والتسويق</h3><p>نبني هوية بصرية ورسالة واضحة، ونضع خططاً تسويقية وحملات رقمية مرتبطة مباشرة بأهداف البيع.</p><a class="more" href="#contact">اطلب الخدمة ←</a></div>
-      <div class="svc" data-a="up"><div class="svc-top"><div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></div><span class="n">06</span></div>
-        <h3>التدريب وتمكين الفرق</h3><p>نؤهل فريقك لإدارة الأنظمة والإجراءات الجديدة، ونبني ثقافة تحسين مستمر داخل المنشأة.</p><a class="more" href="#contact">اطلب الخدمة ←</a></div>
+    <div class="service-journey">
+      <div class="service-stage" hidden>
+        <p class="service-stage-label">محطات خدمات مسارات</p>
+        <div class="service-stage-copy" aria-hidden="true">
+          <span class="service-stage-icon"></span>
+          <h3></h3>
+        </div>
+        <div class="service-progress" aria-hidden="true"><span></span></div>
+        <nav class="service-stops" aria-label="التنقل بين محطات الخدمات"></nav>
+      </div>
+      <div class="svc-grid">
+      <article class="svc" tabindex="-1"><div class="svc-top"><div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h6"/><circle cx="18" cy="16" r="3"/></svg></div><span class="n">01</span></div>
+        <h3>بناء وتنظيم مسارات العمل</h3><p>نصمّم الهيكل التنظيمي ونوضّح الأدوار والصلاحيات ونوثّق الإجراءات لتعمل المنشأة بلا ازدواجية.</p><a class="more" href="#contact">اطلب الخدمة ←</a></article>
+      <article class="svc" tabindex="-1"><div class="svc-top"><div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M3 20h18M6 16l4-5 3 3 5-7"/><path d="M15 7h3v3"/></svg></div><span class="n">02</span></div>
+        <h3>التخطيط الاستراتيجي والتشغيلي</h3><p>نحلل الوضع الحالي ونحدد الأهداف ومؤشرات الأداء، ونبني خطة تشغيلية سنوية بمسؤوليات وجداول زمنية.</p><a class="more" href="#contact">اطلب الخدمة ←</a></article>
+      <article class="svc" tabindex="-1"><div class="svc-top"><div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg></div><span class="n">03</span></div>
+        <h3>التنفيذ والمتابعة التشغيلية</h3><p>نرافق فريقك في التطبيق، ونصدر تقارير أداء دورية، ونعالج العوائق أولاً بأول حتى يثبت الأثر.</p><a class="more" href="#contact">اطلب الخدمة ←</a></article>
+      <article class="svc" tabindex="-1"><div class="svc-top"><div class="ic"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div><span class="n">04</span></div>
+        <h3>التحول الرقمي وبناء الأنظمة</h3><p>نختار ونبني الأنظمة المناسبة، ونؤتمت الإجراءات، ونصمم لوحات بيانات تمنحك رؤية لحظية.</p><a class="more" href="#contact">اطلب الخدمة ←</a></article>
+      <article class="svc" tabindex="-1"><div class="svc-top"><div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"/></svg></div><span class="n">05</span></div>
+        <h3>الهوية والتسويق</h3><p>نبني هوية بصرية ورسالة واضحة، ونضع خططاً تسويقية وحملات رقمية مرتبطة مباشرة بأهداف البيع.</p><a class="more" href="#contact">اطلب الخدمة ←</a></article>
+      <article class="svc" tabindex="-1"><div class="svc-top"><div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></div><span class="n">06</span></div>
+        <h3>التدريب وتمكين الفرق</h3><p>نؤهل فريقك لإدارة الأنظمة والإجراءات الجديدة، ونبني ثقافة تحسين مستمر داخل المنشأة.</p><a class="more" href="#contact">اطلب الخدمة ←</a></article>
+      </div>
     </div>
   </div>
 </section>
@@ -924,6 +971,55 @@ $$('.ov-links a, .ov-info a').forEach(a=>a.addEventListener('click',()=>toggleMe
 addEventListener('keydown',e=>{if(e.key==='Escape')toggleMenu(false)});
 totop.onclick=()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'});
 
+
+/* ---------- service stations ---------- */
+const journey=$('.service-journey'), stage=$('.service-stage'), stageCopy=$('.service-stage-copy');
+const serviceIcon=$('.service-stage-icon'), serviceTitle=$('.service-stage h3'), stops=$('.service-stops');
+const stations=$$('.service-journey .svc'), stationTitles=stations.map(card=>card.querySelector('h3').textContent);
+const serviceLinks=stations.map((card,index)=>{
+  card.id='service-'+(index+1);
+  const link=document.createElement('a');
+  link.href='#'+card.id;
+  link.textContent=String(index+1).padStart(2,'0');
+  link.setAttribute('aria-label',stationTitles[index]);
+  link.addEventListener('click',()=>card.focus({preventScroll:true}));
+  stops.append(link);
+  return link;
+});
+let currentService=-1, serviceAnchor=0;
+function updateService(){
+  const marker=serviceAnchor+30;
+  let index=0;
+  stations.forEach((card,i)=>{if(card.getBoundingClientRect().top<=marker)index=i});
+  if(index===currentService)return;
+  currentService=index;
+  stations.forEach((card,i)=>card.toggleAttribute('data-current',i===index));
+  serviceLinks.forEach((link,i)=>{
+    if(i===index)link.setAttribute('aria-current','step');
+    else link.removeAttribute('aria-current');
+  });
+  serviceTitle.textContent=stationTitles[index];
+  serviceIcon.replaceChildren(stations[index].querySelector('.ic svg').cloneNode(true));
+  stage.style.setProperty('--service-progress',(index+1)/stations.length);
+  if(!reduce){
+    stageCopy.classList.remove('is-entering');
+    void stageCopy.offsetWidth;
+    stageCopy.classList.add('is-entering');
+  }
+}
+function measureServices(){
+  const compact=matchMedia('(max-width:720px) and (min-height:541px)').matches;
+  const headerHeight=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hdr'));
+  serviceAnchor=headerHeight+(compact?stage.offsetHeight:0)+20;
+  journey.style.setProperty('--service-anchor',serviceAnchor+'px');
+  updateService();
+}
+journey.classList.add('is-ready');
+stage.hidden=false;
+new ResizeObserver(measureServices).observe(stage);
+addEventListener('resize',measureServices);
+measureServices();
+
 const pxEls=$$('.px');
 function onScroll(){
   const y=scrollY, max=document.documentElement.scrollHeight-innerHeight;
@@ -938,6 +1034,7 @@ function onScroll(){
     const p=(r.top+r.height/2-innerHeight/2);
     el.style.transform=`translate3d(0,${p*-(+el.dataset.speed)-r.height*.08}px,0)`;
   });
+  updateService();
   tick=false;
 }
 addEventListener('scroll',()=>{if(!tick){requestAnimationFrame(onScroll);tick=true}},{passive:true});
